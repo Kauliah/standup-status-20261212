@@ -9,17 +9,24 @@ STATUS = (
 )
 
 
+def validate(line: str) -> str:
+    """Return the line unchanged if it fits the 160-character gate."""
+    if not 1 <= len(line) <= 160 or not line.strip():
+        raise ValueError(f"status line must be 1-160 characters, got {len(line)}")
+    return line
+
+
 def main() -> None:
-    assert 1 <= len(STATUS) <= 160, len(STATUS)
+    line = validate(STATUS)
     out_dir = "/output"
     try:
         os.makedirs(out_dir, exist_ok=True)
         target = os.path.join(out_dir, "entry.txt")
         with open(target, "w", encoding="utf-8") as fh:
-            fh.write(STATUS)
+            fh.write(line)
     except OSError:
         with open("entry.txt", "w", encoding="utf-8") as fh:
-            fh.write(STATUS)
+            fh.write(line)
 
 
 if __name__ == "__main__":
